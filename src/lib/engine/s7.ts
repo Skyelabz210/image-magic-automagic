@@ -241,6 +241,24 @@ export class S7Frame {
     return modEuclid(this.state.mainAddress.residue + (S6_PRODUCT % target) * (known % needed), target);
   }
 
+  /** Read Q mod target from kappa mod M and all recumbent sister views.
+   * This exposes overflow precision to a later hot pass without rebuilding X or Q.
+   */
+  transduceRecumbent(target: bigint): bigint {
+    if (target <= 0n) throw new S7ContractError([{ gate: "configuration", view: "Q-target", detail: "Target modulus must be positive." }]);
+    if (target === 1n) return 0n;
+    const kappa = modEuclid(this.state.mainAddress.residue - this.state.star.residue, S6_PRODUCT);
+    let residue = kappa, modulus = S6_PRODUCT;
+    for (const sister of this.state.sisters) {
+      const combined = merge(residue, modulus, sister.quotient.residue, sister.modulus);
+      residue = combined.residue; modulus = combined.modulus;
+    }
+    if (modulus % target !== 0n) {
+      throw new S7ContractError([{ gate: "readability", view: "Q:" + target.toString(), detail: "Primary plus recumbent sisters do not cover this quotient target." }]);
+    }
+    return modEuclid(residue, target);
+  }
+
   /** Atomic bijective affine successor of every S6, StarLift, sister and Q view. */
   advanceAffine(multiplier: bigint, offset: bigint, nextEvent: string): S7Frame {
     const oldTag = this.state.mainAddress.binding;

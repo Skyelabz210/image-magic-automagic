@@ -17,7 +17,7 @@ A per-image cache means no more than 256 frames are needed. The raster fingerpri
 
 ## Admission and update
 
-The frame validates fixed S6 ordering, O8 source/event binding, T05 overlaps and sister-pair locks, and T03f using the recumbent quotient. The sequential successor API applies one affine map to every S6 lane, the S6 address, StarLift, each sister value and every recumbent quotient from one prior snapshot. It refuses a non-unit slope or stale event. The general heterogeneous commit API requires a complete successor snapshot; operation-specific shared-quotient and A2 proofs remain the producer's obligation.
+The frame validates fixed S6 ordering, O8 source/event binding, T05 overlaps and sister-pair locks, and T03f using the recumbent quotient. `transduceRecumbent(target)` separately reads Q mod target from kappa mod M plus all recumbent sister views, using compatible CRT and an LCM readability gate; a caller can pass that result to a later hot-pass operation without reconstructing X or Q. The sequential successor API applies one affine map to every S6 lane, the S6 address, StarLift, each sister value and every recumbent quotient from one prior snapshot. It refuses a non-unit slope or stale event. The general heterogeneous commit API requires a complete successor snapshot; operation-specific shared-quotient and A2 proofs remain the producer's obligation.
 
 ## Exactness boundary
 

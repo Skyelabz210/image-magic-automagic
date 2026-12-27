@@ -23,7 +23,10 @@ test("GMI transduction works on nonzero winding sheets and fails closed without 
   assert.equal(frame.transduce(37n), x % 37n);
   assert.equal(frame.transduce(1332n), x % 1332n);
   assert.equal(frame.transduce(2664n), x % 2664n);
+  assert.equal(frame.transduceRecumbent(1332n), 1234567n % 1332n);
+  assert.equal(frame.transduceRecumbent(2664n), 1234567n % 2664n);
   assert.throws(() => frame.transduce(4913n), S7ContractError);
+  assert.throws(() => frame.transduceRecumbent(4913n), S7ContractError);
 });
 
 test("O8, T05 and T03f mutants are rejected", () => {
@@ -50,15 +53,21 @@ test("the affine successor updates all views and the recumbent carry atomically"
   }
   assert.equal(next.transduce(36n), x % 36n);
   assert.equal(next.transduce(37n), x % 37n);
+  assert.equal(next.transduceRecumbent(1332n), 1n);
 });
 
 test("the production KELD probe enters S7 and paints only the 8-bit STAR8 bands", () => {
   const values = [0, 1, 35, 36, 37, 72, 127, 128, 255];
   const data = new Uint8ClampedArray(values.flatMap((v) => [v, v, v, 255]));
   const result = probe({ width: values.length, height: 1, data }, "keld", 0);
+  const palette = [
+    [29, 48, 67], [42, 78, 92], [44, 114, 119], [76, 146, 138],
+    [129, 173, 139], [194, 193, 127], [225, 162, 91], [235, 114, 74],
+  ];
   for (let i = 0; i < values.length; i++) {
     const band = keldBand(values[i]!);
     assert.ok(band >= 0 && band <= 7);
+    assert.deepEqual(Array.from(result.map.data.slice(i * 4, i * 4 + 3)), palette[band]);
     assert.equal(result.map.data[i * 4 + 3], 255);
   }
   assert.match(result.summary, /S7.*StarLift/i);
