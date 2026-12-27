@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { S7Frame, S7ContractError, STAR8_SISTER_MODULUS, modEuclid, star8BandFromFrame } from "../src/lib/engine/s7";
-import { keldBand, probe } from "../src/lib/engine/processing";
+import { keldBand, probe, s7BinaryRecovery } from "../src/lib/engine/processing";
 
 test("S7 retains S6 and exactly reproduces the full STAR8 source range", () => {
   for (let x = 0n; x < 1332n; x++) {
@@ -71,4 +71,46 @@ test("the production KELD probe enters S7 and paints only the 8-bit STAR8 bands"
     assert.equal(result.map.data[i * 4 + 3], 255);
   }
   assert.match(result.summary, /S7.*StarLift/i);
+});
+
+test("S7 exact binary recovery separates a shaded synthetic manuscript and retains its source shadow", () => {
+  const width = 96, height = 64;
+  const data = new Uint8ClampedArray(width * height * 4);
+  const truth = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const ink =
+        (x >= 10 && x <= 13 && y >= 12 && y <= 50) ||
+        (y >= 12 && y <= 15 && x >= 10 && x <= 35) ||
+        (x >= 31 && x <= 34 && y >= 12 && y <= 50) ||
+        (y >= 47 && y <= 50 && x >= 10 && x <= 35) ||
+        (x >= 55 && x <= 58 && y >= 18 && y <= 45) ||
+        (y >= 18 && y <= 21 && x >= 55 && x <= 78) ||
+        (y >= 42 && y <= 45 && x >= 55 && x <= 78);
+      const paper = 188 + ((x * 41 + y * 17) % 43);
+      const intensity = ink ? 24 + ((x + y) % 7) : paper;
+      const offset = (y * width + x) * 4;
+      data.set([intensity, intensity, intensity, 255], offset);
+      truth[y * width + x] = ink ? 1 : 0;
+    }
+  }
+  const source = { width, height, data };
+  const before = new Uint8ClampedArray(data);
+  const recovered = s7BinaryRecovery(source, 0);
+  let tp = 0, fp = 0, fn = 0;
+  for (let p = 0; p < truth.length; p++) {
+    const ink = recovered.mask.data[p * 4] === 0;
+    if (ink && truth[p]) tp++;
+    else if (ink) fp++;
+    else if (truth[p]) fn++;
+  }
+  const f1 = (2 * tp) / (2 * tp + fp + fn);
+  assert.equal(f1, 1);
+  assert.ok(recovered.threshold >= 30 && recovered.threshold < 188);
+  assert.equal(recovered.s7PixelReads, new Set(Array.from({ length: truth.length }, (_, p) => data[p * 4])).size);
+  assert.equal(recovered.sourceShadow, source);
+  assert.deepEqual(source.data, before);
+  assert.equal(recovered.emissionLedger[0]?.operator, "Y");
+  assert.equal(recovered.emissionLedger[0]?.hShadow, 0);
+  assert.equal(recovered.emissionLedger[0]?.retainedSourceShadow, true);
 });

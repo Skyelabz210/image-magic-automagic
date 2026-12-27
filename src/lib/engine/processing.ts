@@ -1,6 +1,7 @@
 // Ported verbatim from upstream (strict index checks disabled for this numeric module).
 // @ts-nocheck
-import { S7Frame, STAR8_SISTER_MODULUS, star8BandFromFrame } from "./s7";
+import { S7Frame, STAR8_SISTER_MODULUS, BYTE_READ_SISTER_MODULUS, star8BandFromFrame } from "./s7";
+import type { SourceEvent } from "./s7";
 
 /** Browser raster algorithms. CRAM probe ports: see THIRD_PARTY_NOTICES.md. */
 export type Raster = { width: number; height: number; data: Uint8ClampedArray };
@@ -182,6 +183,126 @@ function rasterSourceBinding(source: Raster): string {
   let hash = 0x811c9dc5;
   for (let i = 0; i < source.data.length; i++) hash = Math.imul(hash ^ source.data[i]!, 0x01000193) >>> 0;
   return `rgba8:${source.width}x${source.height}:${hash.toString(16).padStart(8, "0")}`;
+}
+
+export type S7EmissionLedgerEntry = Readonly<{
+  category: "Materialization";
+  operator: "Y";
+  sourceEvent: SourceEvent;
+  hShadow: 0;
+  retainedSourceShadow: true;
+  detail: string;
+}>;
+
+export type S7BinaryRecovery = Readonly<{
+  mask: Raster;
+  threshold: number;
+  analyzedPixels: number;
+  s7PixelReads: number;
+  sourceShadow: Raster;
+  emissionLedger: readonly S7EmissionLedgerEntry[];
+}>;
+
+/**
+ * Exact global Otsu binarization whose byte inputs are read through S7.
+ *
+ * Each distinct decoded channel byte is admitted once under one source/event
+ * tag and read only through the fifth operator at target 256. Histogram and
+ * Otsu comparisons are BigInt integer operations. The Y branch is lossy as a
+ * standalone mask, so the unchanged source is retained as its shadow and a
+ * Materialization receipt accompanies the output.
+ */
+export function s7BinaryRecovery(source: Raster, channel: Channel = 0): S7BinaryRecovery {
+  validateRaster(source);
+  if (![0, 1, 2].includes(channel)) throw new Error("Unknown source channel.");
+  const sourceTag = rasterSourceBinding(source);
+  const eventTag = `s7-binary-recovery:${channel}:v1`;
+  const frameCache: Array<number | undefined> = new Array(256);
+  const samples = new Uint8Array(source.width * source.height);
+  const histogram: bigint[] = Array.from({ length: 256 }, () => 0n);
+  let total = 0n;
+  let totalSum = 0n;
+  let uniqueValues = 0;
+  let s7PixelReads = 0;
+
+  for (let p = 0; p < samples.length; p++) {
+    const offset = p * 4;
+    if (source.data[offset + 3] !== 255) continue;
+    const raw = source.data[offset + channel]!;
+    let value = frameCache[raw];
+    if (value === undefined) {
+      const frame = S7Frame.ingress(
+        sourceTag,
+        eventTag,
+        BigInt(raw),
+        [BYTE_READ_SISTER_MODULUS],
+      );
+      value = Number(frame.transduce(256n));
+      frameCache[raw] = value;
+      s7PixelReads++;
+    }
+    samples[p] = value;
+    if (histogram[value] === 0n) uniqueValues++;
+    histogram[value] += 1n;
+    total += 1n;
+    totalSum += BigInt(value);
+  }
+
+  if (total === 0n) throw new Error("S7 recovery requires at least one fully opaque pixel.");
+
+  let threshold = -1;
+  if (uniqueValues > 1) {
+    let backgroundCount = 0n;
+    let backgroundSum = 0n;
+    let bestNumerator = -1n;
+    let bestDenominator = 1n;
+    for (let candidate = 0; candidate < 255; candidate++) {
+      const countAtValue = histogram[candidate]!;
+      backgroundCount += countAtValue;
+      backgroundSum += BigInt(candidate) * countAtValue;
+      const foregroundCount = total - backgroundCount;
+      if (backgroundCount === 0n || foregroundCount === 0n) continue;
+      const delta = total * backgroundSum - backgroundCount * totalSum;
+      const scoreNumerator = delta * delta;
+      const scoreDenominator = backgroundCount * foregroundCount;
+      if (scoreNumerator * bestDenominator > bestNumerator * scoreDenominator) {
+        bestNumerator = scoreNumerator;
+        bestDenominator = scoreDenominator;
+        threshold = candidate;
+      }
+    }
+  }
+
+  const mask: Raster = {
+    width: source.width,
+    height: source.height,
+    data: new Uint8ClampedArray(source.data),
+  };
+  for (let p = 0; p < samples.length; p++) {
+    const offset = p * 4;
+    if (source.data[offset + 3] !== 255) continue;
+    const ink = threshold >= 0 && samples[p]! <= threshold;
+    const value = ink ? 0 : 255;
+    mask.data[offset] = value;
+    mask.data[offset + 1] = value;
+    mask.data[offset + 2] = value;
+  }
+  const receipt: S7EmissionLedgerEntry = Object.freeze({
+    category: "Materialization",
+    operator: "Y",
+    sourceEvent: Object.freeze({ source: sourceTag, event: eventTag }),
+    hShadow: 0,
+    retainedSourceShadow: true,
+    detail: "Binary Y branch is representative-loss output; the original raster remains retained as its source shadow.",
+  });
+  return Object.freeze({
+    mask,
+    threshold,
+    analyzedPixels: Number(total),
+    s7PixelReads,
+    sourceShadow: source,
+    emissionLedger: Object.freeze([receipt]),
+  });
 }
 
 /** Independent lanes distinguish ±1 for every 8-bit step; product 1001 > 2×255. */

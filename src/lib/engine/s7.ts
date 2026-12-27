@@ -8,6 +8,7 @@ export const S6_MODULI = [2n, 3n, 5n, 7n, 11n, 13n] as const;
 export const S6_PRODUCT = 30030n;
 export const STARLIFT_MODULUS = 30031n;
 export const STAR8_SISTER_MODULUS = 1332n;
+export const BYTE_READ_SISTER_MODULUS = 768n;
 
 export type SourceEvent = Readonly<{ source: string; event: string }>;
 export type BoundResidue = Readonly<{ modulus: bigint; residue: bigint; binding: SourceEvent }>;

@@ -24,3 +24,10 @@ The frame validates fixed S6 ordering, O8 source/event binding, T05 overlaps and
 The S7 module uses BigInt integer arithmetic and no floating-point calculations, tolerance, true division, Garner, mixed-radix conversion, DynCRT or mid-stream scalar-X emission. Ingress is the explicit source boundary. The existing entropy/sharpening and manuscript-reading features remain separate standard-processing paths; they are not silently relabelled CRAM operations.
 
 The 1,332-element STAR8 source range is exhaustively checked for target reads 36 and 37. Regression tests also cover nonzero winding, insufficient target precision, O8/T05/T03f controls and a simultaneous carry into the recumbent rail. This repository retires hosted CI, so the tests remain local and no workflow is added.
+
+
+## S7 binary recovery proof-of-path
+
+The current branch also adds an exact global Otsu binary recovery function. It reads each distinct opaque channel byte through S7 target 256, using a 768 sister (reduced period 128), then computes the histogram and Otsu rational score using BigInt cross-products. There is no floating threshold, true division or tolerance. The binary Y branch includes a Materialization receipt and retains the untouched source raster as its shadow.
+
+A local synthetic manuscript with a horizontal paper gradient and dark geometric strokes is used as a known-answer fixture. The regression test checks the recovered mask against the ground-truth mask, confirms the source is unchanged, and confirms that the receipt is present. This is a proof-of-path and not a DIBCO leaderboard claim; global Otsu remains less adaptive than a validated local Sauvola route on difficult illumination.
