@@ -1,4 +1,4 @@
-import type { AutoTune, Channel, Enhancement, Probe, ProbeType, Raster } from "./processing";
+import type { AutoTune, Channel, Enhancement, Probe, ProbeType, Raster, S7BinaryRecoveryOutput } from "./processing";
 import { ALGORITHM_VERSION } from "./processing";
 import { rasterToBlob, runWorker } from "./image-io";
 import { rasterDigest, sha256 } from "./provenance";
@@ -47,6 +47,20 @@ export async function workerTool(raster: Raster, options: ToolOptions, signal: A
   if (!("kind" in res) || res.kind !== "tool") throw new Error("Unexpected worker response.");
   return res.result;
 }
+export async function workerS7BinaryRecovery(
+  raster: Raster,
+  channel: Channel,
+  signal: AbortSignal,
+): Promise<S7BinaryRecoveryOutput> {
+  const res = await runWorker(
+    { kind: "s7Recovery", source: clone(raster), channel },
+    signal,
+  );
+  if (!("kind" in res) || res.kind !== "s7Recovery")
+    throw new Error("Unexpected S7 recovery worker response.");
+  return res.result;
+}
+
 export async function workerRegion(
   raster: Raster,
   region: Region,

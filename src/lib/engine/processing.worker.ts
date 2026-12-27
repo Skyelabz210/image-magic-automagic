@@ -2,6 +2,8 @@ import {
   autoTune,
   enhance,
   probe,
+  s7BinaryRecovery,
+  type S7BinaryRecoveryOutput,
   type AutoTune,
   type Channel,
   type Enhancement,
@@ -18,6 +20,7 @@ export type Request = { source: Raster } & (
   | { kind: "autotune" }
   | { kind: "tool"; options: ToolOptions }
   | { kind: "region"; region: Region; mask?: Raster }
+  | { kind: "s7Recovery"; channel: Channel }
 );
 export type Response =
   | { kind: "enhance"; result: Enhancement }
@@ -25,6 +28,7 @@ export type Response =
   | { kind: "autotune"; result: AutoTune }
   | { kind: "tool"; result: Raster }
   | { kind: "region"; result: RegionMeasurements }
+  | { kind: "s7Recovery"; result: S7BinaryRecoveryOutput }
   | { error: string };
 
 const scope = self as unknown as {
@@ -50,6 +54,9 @@ scope.onmessage = ({ data }) => {
         kind: "region",
         result: measureRegion(data.source, data.region, data.mask),
       });
+    } else if (data.kind === "s7Recovery") {
+      const { sourceShadow: _sourceShadow, ...result } = s7BinaryRecovery(data.source, data.channel);
+      scope.postMessage({ kind: "s7Recovery", result }, [result.mask.data.buffer] as ArrayBuffer[]);
     } else {
       const result = probe(data.source, data.probe, data.channel);
       scope.postMessage({ kind: "probe", result }, [result.map.data.buffer] as ArrayBuffer[]);

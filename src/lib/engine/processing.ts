@@ -202,6 +202,7 @@ export type S7BinaryRecovery = Readonly<{
   sourceShadow: Raster;
   emissionLedger: readonly S7EmissionLedgerEntry[];
 }>;
+export type S7BinaryRecoveryOutput = Omit<S7BinaryRecovery, "sourceShadow">;
 
 /**
  * Exact global Otsu binarization whose byte inputs are read through S7.
