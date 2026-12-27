@@ -158,7 +158,7 @@ function audit(s: S7Snapshot): GateViolation[] {
   }
   const kappa = modEuclid(s.mainAddress.residue - s.star.residue, S6_PRODUCT);
   for (let i = 0; i < s.sisters.length; i++) {
-    const v = s.sisters[i], a = v.modulus;
+    const v = s.sisters[i]!, a = v.modulus;
     if (a < 2n || v.value.modulus !== a || v.quotient.modulus !== a) {
       bad.push({ gate: "configuration", view: "sister." + i, detail: "Value/Q modulus mismatch." });
       continue;
@@ -173,7 +173,7 @@ function audit(s: S7Snapshot): GateViolation[] {
     if (modEuclid(v.value.residue - s.star.residue, ds) !== 0n) bad.push({ gate: "T05", view: "sister." + i + ".StarLift", detail: "StarLift overlap mismatch." });
   }
   for (let i = 0; i < s.sisters.length; i++) for (let j = i + 1; j < s.sisters.length; j++) {
-    const a = s.sisters[i], b = s.sisters[j], d = gcdBigInt(a.modulus, b.modulus);
+    const a = s.sisters[i]!, b = s.sisters[j]!, d = gcdBigInt(a.modulus, b.modulus);
     if (modEuclid(a.value.residue - b.value.residue, d) !== 0n) bad.push({ gate: "T05", view: "sisters." + i + "." + j, detail: "Sister values conflict." });
     if (modEuclid(a.quotient.residue - b.quotient.residue, d) !== 0n) bad.push({ gate: "T05", view: "sisters." + i + "." + j + ".Q", detail: "Recumbent values conflict." });
   }
@@ -287,7 +287,8 @@ export class S7Frame {
     if (!fresh.event || fresh.event === old.event) violations.push({ gate: "O8", view: "event", detail: "Event did not advance." });
     if (next.sisters.length !== this.state.sisters.length) violations.push({ gate: "T08b", view: "sisters", detail: "Not all sisters were advanced." });
     for (let i = 0; i < Math.min(next.sisters.length, this.state.sisters.length); i++) {
-      if (next.sisters[i].modulus !== this.state.sisters[i].modulus || next.sisters[i].role !== this.state.sisters[i].role) {
+      const after = next.sisters[i]!, before = this.state.sisters[i]!;
+      if (after.modulus !== before.modulus || after.role !== before.role) {
         violations.push({ gate: "T08b", view: "sister." + i, detail: "Sister shape changed." });
       }
     }
