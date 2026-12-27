@@ -1,0 +1,26 @@
+# S7-backed exact image probes
+
+The browser KELD/STAR8 probe uses the fixed-primary S7 frame, not a standalone pair of residue calculations.
+
+## Frame shape
+
+- S6 remains the immutable ordered primary {2, 3, 5, 7, 11, 13}, with address period M = 30,030.
+- The seventh coordinate is the adjacent StarLift observation X mod 30,031. It is not a replacement seven-prime basis.
+- KELD attaches a dependent sister modulo 1,332. Its reduced period is 1,332 / gcd(30,030, 1,332) = 222, covering target reads 36 and 37.
+- The frame stores the sister's value residue and its distinct recumbent quotient Q modulo 1,332. It never stores X, K, epoch, or rollover state.
+
+## Probe path
+
+For each distinct 8-bit channel value, the KELD probe creates one same-source/same-event S7 frame. The fifth operator reads X mod 36 and X mod 37 from the S6 address, StarLift winding and sister reduced-period information. The band index is (X mod 36 - X mod 37) mod 37.
+
+A per-image cache means no more than 256 frames are needed. The raster fingerprint is an in-process binding tag, not a cryptographic authenticity claim. SHA-256 provenance remains the separate integrity receipt.
+
+## Admission and update
+
+The frame validates fixed S6 ordering, O8 source/event binding, T05 overlaps and sister-pair locks, and T03f using the recumbent quotient. The sequential successor API applies one affine map to every S6 lane, the S6 address, StarLift, each sister value and every recumbent quotient from one prior snapshot. It refuses a non-unit slope or stale event. The general heterogeneous commit API requires a complete successor snapshot; operation-specific shared-quotient and A2 proofs remain the producer's obligation.
+
+## Exactness boundary
+
+The S7 module uses BigInt integer arithmetic and no floating-point calculations, tolerance, true division, Garner, mixed-radix conversion, DynCRT or mid-stream scalar-X emission. Ingress is the explicit source boundary. The existing entropy/sharpening and manuscript-reading features remain separate standard-processing paths; they are not silently relabelled CRAM operations.
+
+The 1,332-element STAR8 source range is exhaustively checked for target reads 36 and 37. Regression tests also cover nonzero winding, insufficient target precision, O8/T05/T03f controls and a simultaneous carry into the recumbent rail. This repository retires hosted CI, so the tests remain local and no workflow is added.
