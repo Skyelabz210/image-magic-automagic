@@ -16,7 +16,7 @@ test("S7 retains S6 and exactly reproduces the full STAR8 source range", () => {
 });
 
 test("GMI transduction works on nonzero winding sheets and fails closed without depth", () => {
-  const x = 30030n * 1234567n + 29999n;
+  const x = 30031n * 1234567n + 23432n;
   const frame = S7Frame.ingress("large-source", "large-event", x, [1332n, 2664n]);
   assert.notEqual(frame.starliftWinding(), 0n);
   assert.equal(frame.transduce(36n), x % 36n);
