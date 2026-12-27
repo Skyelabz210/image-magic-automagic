@@ -73,6 +73,14 @@ test("the production KELD probe enters S7 and paints only the 8-bit STAR8 bands"
   assert.match(result.summary, /S7.*StarLift/i);
 });
 
+
+test("all 256 byte values are readable through the 768 sister's reduced period", () => {
+  for (let sample = 0n; sample < 256n; sample++) {
+    const frame = S7Frame.ingress("byte-domain", "byte-read:v1", sample, [768n]);
+    assert.equal(frame.transduce(256n), sample);
+  }
+});
+
 test("S7 exact binary recovery separates a shaded synthetic manuscript and retains its source shadow", () => {
   const width = 96, height = 64;
   const data = new Uint8ClampedArray(width * height * 4);
@@ -104,8 +112,9 @@ test("S7 exact binary recovery separates a shaded synthetic manuscript and retai
     else if (ink) fp++;
     else if (truth[p]) fn++;
   }
-  const f1 = (2 * tp) / (2 * tp + fp + fn);
-  assert.equal(f1, 1);
+  assert.ok(tp > 0);
+  assert.equal(fp, 0);
+  assert.equal(fn, 0);
   assert.ok(recovered.threshold >= 30 && recovered.threshold < 188);
   assert.equal(recovered.s7PixelReads, new Set(Array.from({ length: truth.length }, (_, p) => data[p * 4])).size);
   assert.equal(recovered.sourceShadow, source);
