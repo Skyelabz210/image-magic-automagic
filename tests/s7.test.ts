@@ -74,6 +74,22 @@ test("the production KELD probe enters S7 and paints only the 8-bit STAR8 bands"
 });
 
 
+
+test("the named dependent sisters remain phase-locked without replacing S6", () => {
+  const frame = S7Frame.ingress("named-sisters", "s7:v1", 123456789n, [
+    { modulus: 2n, role: "parking-overflow" },
+    { modulus: 11n, role: "crank-rank-shadow" },
+    { modulus: 768n, role: "overflow-recumbent" },
+  ]);
+  assert.deepEqual(frame.snapshot.primary.map((r) => r.modulus), [2n, 3n, 5n, 7n, 11n, 13n]);
+  assert.deepEqual(frame.snapshot.sisters.map((s) => [s.modulus, s.role]), [
+    [2n, "parking-overflow"],
+    [11n, "crank-rank-shadow"],
+    [768n, "overflow-recumbent"],
+  ]);
+  assert.equal(frame.transduce(256n), 123456789n % 256n);
+});
+
 test("all 256 byte values are readable through the 768 sister's reduced period", () => {
   for (let sample = 0n; sample < 256n; sample++) {
     const frame = S7Frame.ingress("byte-domain", "byte-read:v1", sample, [768n]);

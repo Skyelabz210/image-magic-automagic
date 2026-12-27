@@ -7,7 +7,7 @@ The browser KELD/STAR8 probe uses the fixed-primary S7 frame, not a standalone p
 - S6 remains the immutable ordered primary {2, 3, 5, 7, 11, 13}, with address period M = 30,030.
 - The seventh coordinate is the adjacent StarLift observation X mod 30,031. It is not a replacement seven-prime basis.
 - KELD attaches a dependent sister modulo 1,332. Its reduced period is 1,332 / gcd(30,030, 1,332) = 222, covering target reads 36 and 37.
-- The frame stores the sister's value residue and its distinct recumbent quotient Q modulo 1,332. It never stores X, K, epoch, or rollover state.
+- The frame stores each sister's value residue and its distinct recumbent quotient Q. The image probes explicitly include the phase-locked modulus-2 parking/overflow view and modulus-11 crank-rank/shadow view, plus their task-specific sister (1,332 for STAR8 or 768 for byte recovery). These are dependent views, not replacements for the six primary lanes. It never stores X, K, epoch, or rollover state.
 
 ## Probe path
 
@@ -28,6 +28,6 @@ The 1,332-element STAR8 source range is exhaustively checked for target reads 36
 
 ## S7 binary recovery proof-of-path
 
-The current branch also adds an exact global Otsu binary recovery function. It reads each distinct opaque channel byte through S7 target 256, using a 768 sister (reduced period 128), then computes the histogram and Otsu rational score using BigInt cross-products. There is no floating threshold, true division or tolerance. The binary Y branch includes a Materialization receipt and retains the untouched source raster as its shadow.
+The current branch also adds an exact global Otsu binary recovery function. It reads each distinct opaque channel byte through S7 target 256, using the modulus-2 parking/overflow and modulus-11 crank-rank/shadow views together with a 768 recumbent sister (reduced period 128), then computes the histogram and Otsu rational score using BigInt cross-products. There is no floating threshold, true division or tolerance. The binary Y branch includes a Materialization receipt and retains the untouched source raster as its shadow.
 
 A local synthetic manuscript with a horizontal paper gradient and dark geometric strokes is used as a known-answer fixture. The regression test checks the recovered mask against the ground-truth mask, confirms the source is unchanged, and confirms that the receipt is present. This is a proof-of-path and not a DIBCO leaderboard claim; global Otsu remains less adaptive than a validated local Sauvola route on difficult illumination.

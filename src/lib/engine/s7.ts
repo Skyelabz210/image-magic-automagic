@@ -13,6 +13,8 @@ export const BYTE_READ_SISTER_MODULUS = 768n;
 export type SourceEvent = Readonly<{ source: string; event: string }>;
 export type BoundResidue = Readonly<{ modulus: bigint; residue: bigint; binding: SourceEvent }>;
 export type SisterRole = "generic" | "parking-overflow" | "crank-rank-shadow" | "overflow-recumbent" | "hot-pass" | "prime-adic";
+export type SisterSpec = Readonly<{ modulus: bigint; role: SisterRole }>;
+export type SisterInput = bigint | SisterSpec;
 export type SisterReading = Readonly<{ modulus: bigint; role: SisterRole; value: BoundResidue; quotient: BoundResidue }>;
 export type S7Snapshot = Readonly<{
   primary: readonly BoundResidue[];
@@ -186,9 +188,12 @@ export class S7Frame {
 
   /** Explicit image/source ingress. The scalar is not retained in state. */
   static ingress(source: string, event: string, x: bigint,
-                 sisterModuli: readonly bigint[] = [STAR8_SISTER_MODULUS],
+                 sisterModuli: readonly SisterInput[] = [STAR8_SISTER_MODULUS],
                  role: SisterRole = "prime-adic"): S7Frame {
-    if (!source || !event || sisterModuli.some((m) => m < 2n)) {
+    const sisters: readonly SisterSpec[] = sisterModuli.map((entry) =>
+      typeof entry === "bigint" ? { modulus: entry, role } : entry
+    );
+    if (!source || !event || sisters.some((entry) => entry.modulus < 2n)) {
       throw new S7ContractError([{ gate: "configuration", view: "ingress", detail: "Nonempty tags and sister moduli >= 2 are required." }]);
     }
     const tag = Object.freeze({ source, event });
@@ -198,8 +203,8 @@ export class S7Frame {
       primary: S6_MODULI.map((m) => bind(m, x, tag)),
       mainAddress: bind(S6_PRODUCT, x, tag),
       star: bind(STARLIFT_MODULUS, star, tag),
-      sisters: sisterModuli.map((m) => Object.freeze({
-        modulus: m, role, value: bind(m, x, tag), quotient: bind(m, q, tag),
+      sisters: sisters.map(({ modulus, role: sisterRole }) => Object.freeze({
+        modulus, role: sisterRole, value: bind(modulus, x, tag), quotient: bind(modulus, q, tag),
       })),
     };
     return S7Frame.admit(snapshot);

@@ -174,7 +174,11 @@ const mod = (value: number, modulus: number) => ((value % modulus) + modulus) % 
 export function keldBand(sample: number, sourceTag = "keld:standalone", eventTag = "keld:star8:v2") {
   if (!Number.isSafeInteger(sample) || sample < 0 || sample >= 1332)
     throw new Error("KELD sample is outside the STAR8 range.");
-  const frame = S7Frame.ingress(sourceTag, eventTag, BigInt(sample), [STAR8_SISTER_MODULUS]);
+  const frame = S7Frame.ingress(sourceTag, eventTag, BigInt(sample), [
+    { modulus: 2n, role: "parking-overflow" as const },
+    { modulus: 11n, role: "crank-rank-shadow" as const },
+    { modulus: STAR8_SISTER_MODULUS, role: "overflow-recumbent" as const },
+  ]);
   return star8BandFromFrame(frame);
 }
 
@@ -236,7 +240,11 @@ export function s7BinaryRecovery(source: Raster, channel: Channel = 0): S7Binary
         sourceTag,
         eventTag,
         BigInt(raw),
-        [BYTE_READ_SISTER_MODULUS],
+        [
+          { modulus: 2n, role: "parking-overflow" },
+          { modulus: 11n, role: "crank-rank-shadow" },
+          { modulus: BYTE_READ_SISTER_MODULUS, role: "overflow-recumbent" },
+        ],
       );
       value = Number(frame.transduce(256n));
       frameCache[raw] = value;
