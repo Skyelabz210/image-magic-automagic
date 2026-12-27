@@ -1,153 +1,148 @@
-# Archimedes integration with tested presets
+# Powerful image tools with tested presets
 
 ## Goal
 
-Make ENHANCE! easier to use through selectable presets backed by actual tests. A preset supplies a clear baseline; users can compare its result with the original, fine-tune it, and reset to the baseline. Advanced Archimedes research tools remain available without overwhelming everyday enhancement.
+Integrate the useful Archimedes image machinery into ENHANCE! as a substantial local image-processing toolkit—not a research administration application.
 
-All uploaded research documents and calibration data remain local development references. Users open their own files. Do not publish the uploads, embed them in publicly downloadable assets, or create a hosted owner library.
+The main flow is: open an image, select a tested baseline preset, compare the result, then fine-tune. “Research-grade” means correct implementations, preserved source precision, reproducible settings, declared limitations, and actual local tests. It does not mean adding provenance dashboards, review-paper screens, certification badges, or mathematical demonstrations.
 
-## Confirmed direction
+## Agreed boundaries
 
-- Presets lead the enhancement experience.
-- “Confirmed” means tested results, not a mandatory approval dialog.
-- Fine-tuning follows baseline selection, with the baseline preserved.
-- Image processing remains local; optional AI assistance must clearly disclose preview transmission and require user permission.
-- Keep the existing Spectral theme; use the uploaded Eclipse palette inside research visualizations rather than replacing the entire app theme.
-- Preserve exact arithmetic, input contracts, access controls, original images, and historical evidence. Repair affected operations locally and continue independent work. No new hosted CI or administrative research gates.
+- Presets lead; tested results supply selectable baselines with fine-tuning afterward.
+- Preserve originals and baseline settings separately from adjustments.
+- Research documents and calibration files stay local development references. Users open their own files; do not publicly serve the uploads or create a hosted library.
+- Keep the Spectral theme and existing browser-first processing architecture.
+- Do not expand Provenance or introduce new tracking requirements. Keep existing historical receipts intact and backward compatible; users should not have to open them to enhance an image.
+- Preserve exact arithmetic and bounds where claimed, credentials, access controls, and useful local tests. No new hosted CI or administrative research gates.
+- Retain optional Gemini assistance with explicit permission for preview transmission; ordinary preset use works without AI.
 
-## What the inspection established
+## Verified source findings
 
-- ENHANCE! already has browser workers for enhancement, auto-tuning, probes, image tools, and region measurements, plus a shared workspace and SHA-256 ledger.
-- Current AI suggestions return threshold, strength, summary, and observations; they do not yet select multi-step Archimedes recipes.
-- Spectral Lab currently displays reference plates rather than loading and processing a multispectral dataset.
-- The machinery archive supplies Python recovery recipes and JavaScript operator modules; these are distinct implementations, not proof of automatic recipe parity.
-- The suite ZIP includes exact-substrate research modules and a Python/FFmpeg desktop video workflow. It is not a drop-in browser video application.
-- The NPZ contains 15 named bands, each 700 × 700 with uint16 samples. Preserve these samples rather than treating the displayed 8-bit preview as the source.
-- Both DOR-2 HTML uploads are byte-identical. Integrate one source, retain the duplicate relationship in the inventory.
-- The `.txt` upload is actually an HTML/SVG Eclipse rune test workbench.
-- The supplied DOR-2 page falls back to a non-SHA-256 digest while labelling it as hashing. Its receipt implementation is a sequential hash chain, not evidence of a Merkle tree.
-- The review PDF distinguishes arithmetic correctness, predictive performance, and physical recovery. Its historical results are not fresh app measurements or proof of recovered undertext.
+The machinery archive provides JavaScript image operators and Python recovery recipes. Python-only recipes need porting and parity tests; their names alone do not establish equivalent browser results.
 
-## Build order
+The new archive, DOR-2 HTML, and review PDF uploads are byte-identical to their earlier counterparts. Use one implementation/reference copy of each, not duplicate tool pages.
 
-### 1. Inventory, adapters, and local baseline tests
+The JavaScript catalog includes geometry, tone, filters, segmentation, reversible transforms, relighting, and band differences/ratios. Spectral Lab currently displays reference plates; the existing shared workspace and workers process RGBA images and probes.
 
-Create an integration inventory mapping every upload to its purpose, source digest, version, and evidence status. Keep executable source separate from reference documents and datasets; inspect archive paths and import only needed source, excluding repository metadata and generated output.
+The supplied NPZ contains 15 named 700 × 700 uint16 bands. Preserve their original values separately from display previews.
 
-Map machinery recipes to available JavaScript operators. Where a recipe exists only in Python, port the required operations and compare their results before offering it as the same recipe. Preserve the older suite as a separately versioned source rather than silently replacing newer machinery.
+The older suite supplies a Python/FFmpeg video workflow, not a drop-in browser exporter. The review PDF remains a development reference, not proof of improved recovery on a user's image.
 
-Run existing local tests, then compare imported operators with independent integer oracles and supplied Python implementations on small deterministic fixtures. Record failures by operation and input; repair scoped correctness defects without blocking unrelated modules.
+## Implementation order
 
-Deliverable: an operator/recipe compatibility table and reproducible local test results. Supplied claims remain labelled “Reported in source” until reproduced.
+### 1. Import and test the usable image engine
 
-### 2. Preset library and baseline-first enhancement
+Inspect and import only required source from the machinery package, excluding repository metadata, temporary output, and embedded datasets. Adapt the JavaScript modules for the existing worker architecture. Keep required arithmetic helpers and remainder handling internal; do not expose their research demonstrations as pages.
 
-Add a preset selector to Enhance with plain-language descriptions: what it is for, what changes, limitations, and what was tested.
+Create an internal operator compatibility list. Run existing tests and add small independent integer-oracle checks for imported operations, edge cases, parameter ranges, transparent pixels, and declared reversibility. Compare browser ports with Python implementations where the intended recipe comes from Python. Repair defects by operation while continuing independent tools.
 
-Initial candidates from the machinery archive:
+### 2. Tested preset library—the first usable milestone
 
-- Natural colors: preserve painted/written content while improving separation from the ground.
-- Faint marks: stronger treatment for weak marks and paint.
-- Handwritten page: photographed writing with uneven paper and lighting.
-- Faint lines: local contrast and detail treatment.
+Place a preset chooser at the start of Enhance. Each preset shows its purpose, short explanation, relevant controls, and the scope of testing. Keep an original/no-change reference.
+
+Candidate recovery presets from the source:
+
+- Natural colors: improve painted/written content against the ground.
+- Faint marks: stronger treatment for washed-out marks and paint.
+- Handwritten page: photographed writing with uneven lighting.
+- Dense paint: a page largely covered by paint.
+- Faint lines: local contrast and sharpening for line work.
 - Paint layers: separate black, red, and blue reading views.
-- Separate colors: explicitly labelled false-color analysis.
-- White layer: isolate a supported brightness class; explicitly report when no distinct class is found.
+- Separate colors: false-color separation, explicitly labelled as such.
+- White layer: isolate a supported brightness class; report when none is distinct.
 
-These are candidates, not pre-certified outcomes. Promote each to “Tested baseline” only after its implementation, input requirements, deterministic result, and stated quality measurements have been checked. An original/no-change reference is always available. Archive-specific names, steps, and default values must be taken from inspected source, not invented.
+Use exact source steps/defaults after inspection. Port missing Python-only operators instead of substituting loosely similar tools under the same recipe name. Offer a preset as a “Tested baseline” only after its implementation and documented quality claim have been checked on reproducible fixtures. Keep experimental candidates separate and make no blanket recovery guarantee.
+
+Also integrate the existing JavaScript preset catalog: negative, value inversion, red/blue channel stretch, channel rotation, gentle/strong ground reveal, and relighting combinations. Label infrared-style and wavelength-themed RGB mixes as simulations, not actual spectral measurements.
 
 Flow:
 
 ```text
-Open image → Select tested preset → Run baseline → Compare original/result
-                                              → Fine-tune → Compare → Export
-                                              → Reset to baseline
+Open image → Select baseline → Run → Compare original/result
+                                  → Fine-tune → Rerun → Export
+                                  → Reset to baseline
 ```
 
-Preserve the original, selected baseline parameters, and latest adjusted result separately. Show a before/after comparison, a short explanation of the recipe, and only relevant adjustments initially. Advanced controls reveal the full step list. Changing source clears incompatible results. Cancellation or stale completion must not replace a newer source/result.
+Changing presets resets only the recipe's adjustments. Changing the source invalidates prior results. Cancellation or an older result must not overwrite a newer source/run. There is no mandatory confirmation dialog.
 
-Use the same recipe runner in Batch, with per-item failures and cancellation. Export recipe identity, exact settings, baseline versus tuned status, and input/output hashes with results.
+### 3. Substantial Image Tools workspace
 
-### 3. AI assistance grounded in the preset library
+Organize real supplied operations into searchable categories, with clear explanations instead of mathematical jargon:
 
-Make AI useful without making it the authority for “tested.” Offer an optional recommendation of eligible presets and fine-tuning suggestions based on a permitted small preview and locally measured information.
+| Category | Tools |
+|---|---|
+| Geometry | Crop, flip, quarter-turn rotation, straighten, four-corner perspective correction, resize; advanced composed warp |
+| Tone and color | Grayscale, invert, band/channel selection, channel mixing, levels, auto-levels, histogram equalization, channel stretch, contrast, value inversion |
+| Detail and cleanup | Smooth, unsharp sharpening, difference-of-smooths band-pass, background flattening, manuscript reading view, median despeckle, CLAHE |
+| Separation | Manual/Otsu/adaptive threshold, Sobel edges, dilation, erosion, top-hat/bottom-hat |
+| Light and bands | Per-channel gain, relighting mixes, ground reveal, signed band difference, band ratio with explicit zero-denominator handling |
+| Advanced reversible | Channel permutation, reversible color transform and inverse, invertible modular mapping with validated parameters |
 
-AI may choose only registered recipe IDs and validated parameter ranges. Explain recommendations in ordinary language; do not invent recovered text, wavelengths, pigments, tampering findings, measurements, or quality improvements. Preserve the selected baseline when suggestions are applied. Offline/local preset use continues when AI is unavailable or rate-limited.
+Add a recipe stack: add, remove, reorder, enable/disable steps, edit parameters, reset, and compare outputs. Recompute from the preserved source; do not repeatedly apply adjustments to an already processed image. Allow portable recipe settings to be exported/imported as local files, with validated schemas and version compatibility.
 
-Retain the user's Gemini preference. Before changing any Lovable Gateway calls, consult the current Gateway SDK guide and use its required SDK. Do not silently migrate providers or promise free-tier availability.
+Show only relevant controls and support full-resolution processing within explicit memory limits. Geometry-changing operations must invalidate or correctly transform dependent regions/masks; never retain misleading coordinates. Keep alpha semantics explicit and tested across imported operators.
 
-### 4. Full-precision band workspace
+### 4. Better viewer and efficient batch use
 
-Extend Spectral Lab into a working band viewer while retaining its reference plates.
+Add a before/after comparison, synchronized zoom/pan, fit-to-view, and accessible controls that work on phones. Show original, baseline, and tuned output distinctly.
 
-Support user-selected NPZ/NPY inputs with bounded archive expansion, safe parsing, dtype/shape validation, explicit byte order, and rejection of object/pickled arrays. Keep original uint16 planes and metadata; generate separate display previews with declared scaling. Do not infer sensor calibration or physical units from band labels.
+Use the same recipe runner in Enhance, Image Tools, and Batch. Batch applies a chosen preset/recipe consistently with per-item progress, cancellation, and isolated failures. Provide processed images and a convenient grouped download with the chosen settings—not a forensic reporting workflow.
 
-Show a band list, dimensions, sample range, display range, and provenance. Require matching dimensions for multi-band operators and disclose alignment assumptions. Offer grayscale and named-band comparisons; RGB channels from a normal photo must never be relabelled as UV/NIR evidence.
+### 5. Full-precision band tools
 
-Use the supplied calibration file locally to check preservation of all 15 bands and selected samples. No automatic upload or public sample embedding.
+Turn Spectral Lab into an operational band workspace while retaining useful reference plates.
 
-### 5. DOR-2 exact research tools
+Support local NPZ/NPY loading with bounded archive expansion, shape/dtype/byte-order checks, and rejection of object/pickled arrays. Preserve uint16 source planes; display scaling affects previews only. Show band selection, dimensions, sample range, and simple display-range controls.
 
-Adapt the HTML algorithms into worker-backed modules, not an unsandboxed embedded HTML page. Remove external script dependencies and unconditional “certified” labels.
+Add band comparisons, differences, ratios, and compatible multi-band operations. Require matching dimensions, explain alignment assumptions, and never relabel a normal RGB photo as UV/NIR evidence. Validate all 15 supplied calibration bands locally without publishing the file. Do not infer sensor calibration, units, or physical wavelength accuracy from a label alone.
 
-Implement and test in dependency order:
+### 6. Useful DOR-2 algorithms, without research dashboards
 
-1. Declared boundary rules, delayed versus per-pass emission, exact integer tap kernels, fractional emission, and capacity checks.
-2. Modular summed-area tables, integer variance, root-free cross-band gates, and tensor orientation comparisons.
-3. Fraction-free Bareiss fitting, adjacent-anchor prediction, exact residual reconstruction, guarded holdout splits, fiber multiplicity, and phantom controls.
-4. Shell–anchor and target-relative transduction tools, RRNS fault-window demonstrations, and NTT capacity planning.
+Bring only image-producing or image-measuring tools into the advanced toolkit:
 
-Keep synthetic demonstrations separate from real loaded data. Statistical nulls, entropy, calibration summaries, and predictive quality measures are labelled analysis, outside exact CRAM paths. A capacity planner is not presented as an executed NTT transform; implement and test the transform separately wherever a feature requires it.
+- Exact delayed-emission smoothing and integer kernels with declared boundary handling.
+- Local summed-area statistics, variance, and orientation maps.
+- Cross-band structure comparisons.
+- Fraction-free cross-band prediction and exact residual views, where sufficient compatible bands are present.
 
-Unsupported parameters return a scoped explanation and supported alternatives. Never bypass a bound or silently substitute another contract.
+Keep capacity checks, arithmetic helpers, and relevant test controls internal. Separate approximate analysis/display calculations from exact operator paths. Explain insufficient bands, invalid ranges, or unsupported settings plainly.
 
-### 6. Eclipse visual test workbench
+Do not add shell–anchor calculators, RRNS fault-injection dashboards, NTT planning screens, fiber research tables, phantom-study pages, Eclipse rune protocols, review-paper readers, or Merkle receipt interfaces. The Eclipse upload remains a development/design reference; useful color ideas may inform tool displays without creating a separate research section.
 
-Integrate the uploaded rune workbench as an optional research section: contact sheet, rune inspector, controlled A/B variants, visual protocol, SVG/PNG exports, and manifest.
+### 7. AI that recommends usable presets
 
-Separate authored/synthetic geometry from live measured telemetry. Preserve single-variable controls and exact vector definitions. Rasterization and antialiasing may introduce additional display colors; do not claim exact raster palette membership without checking it.
+Extend optional assistance to recommend only eligible, registered preset IDs and valid fine-tuning ranges. Explain what to try and why using permitted previews and supplied local measurements. Preserve the selected baseline when applying suggestions.
 
-No automatic flashing or afterimage protocol. Any time-based visual test must be explicitly started, stoppable, and compatible with reduced-motion preferences.
+AI does not mark a preset as tested, invent measurements, recover unreadable text as fact, or claim pigments/tampering/physical wavelengths from a photo. Reject invalid recipe IDs and settings; handle unavailable/rate-limited AI without blocking local tools.
 
-### 7. Research evidence and trustworthy receipts
+Retain Gemini as the preferred provider. Consult current Gateway SDK guidance before changing any Lovable Gateway calls and use the required SDK. No promise of free-tier availability or silent provider switch.
 
-Extend Provenance with structured operator records: source and output hashes, recipe/version, ordered steps, input range and dtype, boundary rule, emission rule, arithmetic mode, capacity bounds, retained remainders/excess references, and evidence scope.
+### 8. Local video support after the image toolkit
 
-Serialize BigInt values losslessly as decimal strings. Use genuine SHA-256 only; if secure hashing is unavailable, state that receipt verification cannot complete. Keep existing receipts verifiable and version new schemas.
+Add local video selection and user-selected frame preview with eligible fixed-setting recipes, comparison, and cancellation. Ordinary video remains RGB evidence.
 
-Name sequential chains accurately. Provide source-result versus locally reproduced-result labels, and separate mathematical identities from implementation checks, performance measurements, and physical recovery claims.
+Test browser codec, memory, timing, and audio handling before offering browser export. Where reliable local export is unavailable, provide a settings handoff and instructions for the supplied Python/FFmpeg workflow. Disclose re-encoding and support limits; do not upload videos or imply the browser directly runs the desktop Python suite. Image tools remain the first priority.
 
-Allow users to open their own review documents as local references without turning them into processing images or publishing them. Summarize the supplied review's limitations, with provenance, rather than displaying its historical numbers as current telemetry.
+## Technical approach
 
-### 8. Local video workflow
+Keep TanStack Start, the shared workspace, and the worker-based engine. Add a typed, versioned operator/preset registry, a single recipe runner, full-precision band representations, and bounded concurrency. Use tiling only where output parity has been established. Guard safe-integer calculations and use BigInt where the declared capacity requires it.
 
-Integrate video in two levels:
-
-- Browser: local file selection, metadata inspection, user-selected frame preview, the same eligible presets, comparison, and cancellation. Ordinary RGB video remains RGB evidence.
-- Export: first test browser codec and resource support on supported browsers. Offer browser export only where timing, dimensions, audio handling, and processing can be validated. Preserve originals and disclose re-encoding.
-
-For formats or devices that cannot reliably export locally in the browser, provide a downloadable settings/recipe handoff and clear instructions for the supplied Python/FFmpeg desktop workflow. Do not upload movies to a processing server or imply the website can run Python/FFmpeg directly. Mark browser export capability explicitly rather than promising universal MP4/MOV support.
-
-## Technical structure
-
-- Keep TanStack Start and existing routes; use the shared workspace rather than parallel page-specific image state.
-- Add a versioned preset registry and typed recipe runner alongside the existing engine, and dedicated exact-arithmetic, band-input, and evidence modules.
-- Use workers, bounded concurrency, tiling where verified, progress, and abort signals for expensive work. Guard safe-integer calculations; use BigInt when the declared range requires it.
-- Keep UI rendering/preview conversions outside exact operator paths. Preserve original numeric planes and explicit provenance across conversions.
-- No database, accounts, or hosted file storage are required for the agreed local-only workflow. Saved portable settings and evidence can be exported as files.
+No new database, accounts, hosted storage, provenance subsystem, or research-report module is needed. Preserve current receipt functionality without extending it or requiring it in the main workflow.
 
 ## Acceptance checks
 
-- Existing local tests remain passing; no new hosted CI.
-- Each promoted preset has a reproducible fixture, documented scope, baseline parameters, deterministic output, and measured comparisons relevant to its stated use. Synthetic known-answer tests and real-image visual comparisons are reported separately.
-- Preset selection, fine-tuning, reset, source changes, cancellation, and batch parity are exercised in the running app.
-- Exact arithmetic agrees with independent oracles on boundary cases, signed values, capacity limits, and deliberately corrupted lanes. Residual reconstruction is exact where claimed.
-- NPZ import preserves all source samples, rejects unsafe inputs, and keeps display scaling out of source hashes.
-- SHA-256 receipts detect altered records and round-trip large integer fields without precision loss; old receipts still verify.
-- AI output validation rejects unknown recipes, invalid parameters, and unsupported measured claims; local enhancement still works without AI.
-- Browser checks cover the required desktop viewport and the user's narrow phone layout. Video checks report codec/timing/audio support explicitly.
+- Existing local tests pass; no additional hosted CI.
+- Each tested preset has reproducible fixtures, stated test scope, real expected values, baseline parameters, and deterministic output. Known-answer synthetic tests and visual checks on real images are distinguished.
+- Fine-tuning, reset, preset/source changes, cancellation, step ordering, and batch parity are exercised in the running app.
+- Imported operators match independent oracles; exact/reversible claims have inverse/reconstruction checks, range guards, and boundary cases.
+- NPZ import preserves source precision and rejects unsafe or incompatible inputs.
+- Source images remain untouched; display conversions and simulations are clearly distinguished from measured data.
+- AI output validation rejects unsupported IDs/settings/claims, and local tools work without AI.
+- Viewer and tools are checked at the required desktop size and narrow phone layout; exports and batch downloads are exercised.
+- Video support is reported per tested capability rather than promised universally.
 - Private uploaded files are absent from publicly served assets and exported source bundles.
+- Existing historical receipts remain readable; no new tracking or research-report workflow is introduced.
 
 ## Completion standard
 
-Deliver in the order above, with tested preset selection as the first usable milestone. Keep unfinished source-reported or experimental operations visibly separate from tested baselines. Research continues through scoped repairs; external attestation or certification is not a stop condition and is never substituted for actual local evidence.
+Deliver the preset-first image toolkit before secondary band/video additions. Provide powerful usable controls with truthful test scope, not administrative research screens. Fix local correctness defects and keep research moving; external certification is not a condition for implementation.
